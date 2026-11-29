@@ -5,17 +5,13 @@ import json
 
 @dataclass
 class SensorSpec:
-    name : str
-    dtype : str = "float"
-    unit : str = ""
-    required : bool = True
-    rules : dict = field(default_factory = dict)
-@dataclass 
-class Reading   :
-    sensor : str
-    timestamp : float
-    raw : Any 
-    value : Any = None
+
+@dataclass
+class Issue:
+    sensor: str
+    timestamp: str
+    raw: Any
+    reason: str
 
 
 def load_data(path) -> dict[str, SensorSpec]:
