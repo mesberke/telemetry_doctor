@@ -15,6 +15,14 @@ def with_in_range(value: Any, spec: SensorSpec, state: SensorState, time_stamp: 
         return "veri sınırlar içinde değil  "
 
 
+def is_still_active(value: Any, spec: SensorSpec, state: SensorState, time_stamp: int):
+    n = spec.rules["no_flatline"]
+    if n is None or len(state.recent) < n:
+        return None
+
+    return "flatline" if len(set(state.recent)) == 1 else None
+
+
 
 def parse_float(value, time_stamp):
     try:
