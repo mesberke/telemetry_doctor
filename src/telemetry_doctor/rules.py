@@ -23,6 +23,13 @@ def is_still_active(value: Any, spec: SensorSpec, state: SensorState, time_stamp
     return "flatline" if len(set(state.recent)) == 1 else None
 
 
+def is_jumping(value: Any, spec: SensorSpec, state: SensorState, time_stamp: int):
+    if state.last_valid is None : 
+        return None
+    jumping = value - state.last_valid
+    if spec.rules["max_jump"] <= abs(jumping):
+        return "iki sensor verisi arasındaki fark çok fazla"
+
 
 def parse_float(value, time_stamp):
     try:
