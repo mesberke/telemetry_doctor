@@ -5,6 +5,11 @@ import json
 
 @dataclass
 class SensorSpec:
+@dataclass
+class SensorState:
+    last_valid: float | None = None
+    recent: deque = field(default_factory=lambda: deque(maxlen=4))
+
 
 @dataclass
 class Issue:
