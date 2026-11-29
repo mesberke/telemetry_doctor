@@ -46,3 +46,31 @@ def parse_float(value, time_stamp):
     return sensor_value, None
 
 
+def control_sensor(values: dict, spec):
+
+    state = SensorState()
+
+    valid, issues = [], []
+    CONTROLS = [with_in_range, is_jumping, is_still_active]
+
+    for ts, raw in values.items():
+        value, reason = parse_float(value=raw, time_stamp=ts)
+        if reason is None:
+            for control in CONTROLS:
+                reason = control(value, spec, state, ts)
+
+                if reason:
+                    break
+        if reason:
+            if reason == "flatline":
+                state.recent.pop()
+            issues.append(Issue(spec.name, ts, raw, reason))
+
+            continue
+        else:
+            valid.append(value)
+            state.last_valid = value
+            state.recent.append(value)
+    return valid, issues
+
+
