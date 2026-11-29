@@ -33,12 +33,16 @@ def is_jumping(value: Any, spec: SensorSpec, state: SensorState, time_stamp: int
 
 def parse_float(value, time_stamp):
     try:
-        _ = float(valu+    except ValueError as e:
-        logger.error(
-            f"veri sayıya dönüştürelemedi veri : {value} tarih damgası : {time_stamp} Hata : {e}"
+        sensor_value = float(value)
+    except ValueError:
+        return (
+            "",
+            "veri sayıya dönüştürelemedi ",
         )
-        return False
-    return True
 
+    if not math.isfinite(float(value)):
+        return "", "veri bir sayı değil  "
+
+    return sensor_value, None
 
 
