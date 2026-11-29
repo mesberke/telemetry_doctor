@@ -5,6 +5,13 @@ import json
 
 @dataclass
 class SensorSpec:
+    name: str
+    dtype: str = "float"
+    unit: str = ""
+    required: bool = True
+    rules: dict = field(default_factory=dict)
+
+
 @dataclass
 class Reading:
     sensor: str
