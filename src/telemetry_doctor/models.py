@@ -2,7 +2,6 @@ import json
 from collections import deque
 from dataclasses import dataclass, field
 from typing import Any
-import json
 
 
 @dataclass
@@ -36,7 +35,7 @@ class Issue:
     reason: str
 
 
-def load_data(path) -> dict[str, SensorSpec]:
+def load_rules(path) -> dict[str, SensorSpec]:
 
     # rules_path = Path(path)
     rules_path = (
