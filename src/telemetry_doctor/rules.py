@@ -28,14 +28,14 @@ def is_allowed(value: Any, spec: SensorSpec, state: SensorState):
 
 def is_still_active(value: Any, spec: SensorSpec, state: SensorState):
     n = spec.rules["no_flatline"]
-    if n is None or len(state.recent) < n:
+    if n is None or len(state.recent) < n or n == False:
         return None
 
     return "flatline" if len(set(state.recent)) == 1 else None
 
 
 def is_jumping(value: Any, spec: SensorSpec, state: SensorState, time_stamp: int):
-    if state.last_valid is None : 
+    if state.last_valid is None or spec.rules["max_jump"] == False:
         return None
     jumping = value - state.last_valid
     if spec.rules["max_jump"] <= abs(jumping):
