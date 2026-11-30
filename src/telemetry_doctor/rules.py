@@ -69,7 +69,13 @@ def control_sensor(values: dict, spec):
     state = SensorState()
 
     valid, issues = [], []
-    CONTROLS = [with_in_range, is_jumping, is_still_active]
+    CONTROLS = {
+        "float": [with_in_range, is_jumping, is_still_active],
+        "category": [is_allowed, is_still_active],
+        "str": [matches_pattern, is_still_active],
+        "lux": [with_in_range, is_jumping, is_still_active],
+        "int": [with_in_range, is_jumping, is_still_active],
+    }
 
     for ts, raw in values.items():
         value, reason = parse_float(value=raw, time_stamp=ts)
