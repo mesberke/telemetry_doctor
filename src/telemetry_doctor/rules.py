@@ -7,7 +7,7 @@ from typing import Any
 from models import SensorSpec, SensorState, Issue, load_data
 
 logger = logging.getLogger(__name__)
-def with_in_range(value: Any, spec: SensorSpec, state: SensorState, time_stamp: int):
+def with_in_range(value: Any, spec: SensorSpec, state: SensorState):
     low = spec.rules["range"]["low"]
     high = spec.rules["range"]["high"]
 
@@ -34,7 +34,7 @@ def is_still_active(value: Any, spec: SensorSpec, state: SensorState):
     return "flatline" if len(set(state.recent)) == 1 else None
 
 
-def is_jumping(value: Any, spec: SensorSpec, state: SensorState, time_stamp: int):
+def is_jumping(value: Any, spec: SensorSpec, state: SensorState):
     if state.last_valid is None or spec.rules["max_jump"] == False:
         return None
     jumping = value - state.last_valid
