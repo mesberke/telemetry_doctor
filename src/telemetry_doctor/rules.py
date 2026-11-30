@@ -78,3 +78,27 @@ def control_sensor(values: dict, spec):
     return valid, issues
 
 
+def control_sensors(rules_path , sensor_value_path):
+    valid_sensors = []
+    non_valid_sensors = []
+    all_valid, all_issues = {}, []
+
+    data = load_rules(path=rules_path)  # SensorSpec nesnesi döndürür
+    sensors = data.keys()
+    sensors_value = load_json(path=sensor_value_path)
+
+    for sensor in sensors_value:
+        if sensor in sensors:
+            valid_sensors.append(sensor)
+        else:
+            non_valid_sensors.append(sensor)
+
+    if len(valid_sensors) <= 0:
+        return False
+    for sensor in valid_sensors:
+        valid, issues = control_sensor(sensors_value[sensor], data[sensor])
+        all_valid.update({sensor: valid})
+        all_issues.append(issues)
+
+    print(f"{all_valid} \n {all_issues}")
+
