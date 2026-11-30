@@ -78,10 +78,14 @@ def control_sensor(values: dict, spec):
     }
 
     for ts, raw in values.items():
-        value, reason = parse_float(value=raw, time_stamp=ts)
+        value, reason = (
+            (raw,None)
+            if spec.dtype not in  ["float", "int", "lux"]
+            else parse_float(value=raw, time_stamp=ts)
+        )
         if reason is None:
-            for control in CONTROLS:
-                reason = control(value, spec, state, ts)
+            for control in CONTROLS[spec.dtype]:
+                reason = control(value, spec, state)
 
                 if reason:
                     break
