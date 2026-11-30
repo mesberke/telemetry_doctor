@@ -19,7 +19,14 @@ def with_in_range(value: Any, spec: SensorSpec, state: SensorState, time_stamp: 
         return "veri sınırlar içinde değil  "
 
 
-def is_still_active(value: Any, spec: SensorSpec, state: SensorState, time_stamp: int):
+def is_allowed(value: Any, spec: SensorSpec, state: SensorState):
+    allowed = spec.rules["allowed"]
+
+    if value.lower() not in allowed:
+        return "bu veri türüne onay verilmemiş"
+
+
+def is_still_active(value: Any, spec: SensorSpec, state: SensorState):
     n = spec.rules["no_flatline"]
     if n is None or len(state.recent) < n:
         return None
