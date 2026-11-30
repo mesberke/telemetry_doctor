@@ -42,6 +42,13 @@ def is_jumping(value: Any, spec: SensorSpec, state: SensorState, time_stamp: int
         return "iki sensor verisi arasındaki fark çok fazla"
 
 
+def matches_pattern(value: Any, spec: SensorSpec, state: SensorState):
+    if re.search(pattern=spec.rules["pattern"], string=value):
+        return
+    else:
+        return f"{value} , {spec.rules['pattern']}'e uygun değil"
+
+
 def parse_float(value, time_stamp):
     try:
         sensor_value = float(value)
