@@ -7,15 +7,26 @@ from config_loader import load_rules
 import re
 
 logger = logging.getLogger(__name__)
+
+
+def load_json(path):
+
+    # rules_path = Path(path)
+    rules_path = (
+        "/home/desktoptamirin/projects_python/telemetry_doctor/data/deneme.json"
+    )
+    # projenin sonunda settings.json dosyası ile dinamik hale getirilecek
+    with open(rules_path, encoding="UTF-8", mode="r") as f:
+        data = json.load(f)
+
+    return {x["name"]: x["value"] for x in data}
+
+
 def with_in_range(value: Any, spec: SensorSpec, state: SensorState):
     low = spec.rules["range"]["low"]
     high = spec.rules["range"]["high"]
 
     if not (low <= value <= high):
-        print(
-            f"veri sınırlar içinde değil  veri : {value} tarih damgası : {time_stamp} \n",
-            f"low : {low} - high : {high}",
-        )
         return "veri sınırlar içinde değil  "
 
 
@@ -49,7 +60,7 @@ def matches_pattern(value: Any, spec: SensorSpec, state: SensorState):
         return f"{value} , {spec.rules['pattern']}'e uygun değil"
 
 
-def parse_float(value, time_stamp):
+def parse_float(value):
     try:
         sensor_value = float(value)
     except ValueError:
@@ -79,9 +90,9 @@ def control_sensor(values: dict, spec):
 
     for ts, raw in values.items():
         value, reason = (
-            (raw,None)
-            if spec.dtype not in  ["float", "int", "lux"]
-            else parse_float(value=raw, time_stamp=ts)
+            (raw, None)
+            if spec.dtype not in ["float", "int", "lux"]
+            else parse_float(value=raw)
         )
         if reason is None:
             for control in CONTROLS[spec.dtype]:
@@ -93,7 +104,6 @@ def control_sensor(values: dict, spec):
             if reason == "flatline":
                 state.recent.pop()
             issues.append(Issue(spec.name, ts, raw, reason))
-
             continue
         else:
             valid.append(value)
@@ -102,7 +112,7 @@ def control_sensor(values: dict, spec):
     return valid, issues
 
 
-def control_sensors(rules_path , sensor_value_path):
+def control_sensors(rules_path, sensor_value_path):
     valid_sensors = []
     non_valid_sensors = []
     all_valid, all_issues = {}, []
@@ -124,5 +134,7 @@ def control_sensors(rules_path , sensor_value_path):
         all_valid.update({sensor: valid})
         all_issues.append(issues)
 
-    print(f"{all_valid} \n {all_issues}")
+    return all_valid,all_issues
 
+
+control_sensors(rules_path="", sensor_value_path="")
