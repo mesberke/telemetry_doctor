@@ -1,0 +1,37 @@
+{
+  "sensors": [
+    {
+      "name": "sicaklik",
+      "dtype": "float",
+      "unit": "°C",
+      "required": true,
+      "rules": {"range": {"low": -40, "high": 85}, "max_jump": 10, "no_flatline": 6}
+    },
+    {
+      "name": "nem",
+      "dtype": "float",
+      "unit": "%",
+      "required": true,
+      "rules": {"range": {"low": 0, "high": 100}, "max_jump": 30, "no_flatline": 5}
+    },
+    {
+      "name": "isik",
+      "dtype": "lux",
+      "unit": "lx",
+      "required": false,
+      "rules": {"range": {"low": 0, "high": 100000}}
+    },
+    {
+      "name": "kapi",
+      "dtype": "category",
+      "required": false,
+      "rules": {"allowed": ["open", "closed"]}
+    },
+    {
+      "name": "kod",
+      "dtype": "str",
+      "required": false,
+      "rules": {"pattern": "^DEV-\\d{3}$"}
+    }
+  ]
+}
