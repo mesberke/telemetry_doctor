@@ -1,7 +1,8 @@
-import json
 from collections import deque
 from dataclasses import dataclass, field
 from typing import Any
+
+DEFAULT_WINDOW = 4
 
 
 @dataclass
@@ -23,8 +24,8 @@ class Reading:
 
 @dataclass
 class SensorState:
-    last_valid: float | None = None
-    recent: deque = field(default_factory=lambda: deque(maxlen=4))
+    last_valid: Any = None
+    recent: deque = field(default_factory=lambda: deque(maxlen=DEFAULT_WINDOW))
 
 
 @dataclass
@@ -33,4 +34,3 @@ class Issue:
     timestamp: str
     raw: Any
     reason: str
-
